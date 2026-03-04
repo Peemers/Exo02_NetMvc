@@ -8,7 +8,16 @@
 
 <div class="mb-3">
     <a asp-action="Create" class="btn btn-primary"> Creer un nouvel Article</a>
-    <a asp-action="Index" asp-route-sort="true"></a>
+    <a asp-action="Index" asp-route-isDescending="@ViewBag.NextSortOrder" class="btn btn-outline-info">
+        @if (ViewBag.IsDescending)
+        {
+            <span>Trier par id croissant</span>
+        }
+        else
+        {
+            <span> Trier par id décroissant</span>
+        }
+    </a>
 </div>
 
 <table>
