@@ -1,0 +1,29 @@
+﻿@model  ExoAspNet2.Models.Post
+
+@{
+    ViewData["Title"] = "Détails de l'article";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<div>
+    <hr>
+    
+    <dl class="class row">
+        <dt class="col-sm-2">ID</dt>
+        <dd class="col-sm-10">@Model.Id</dd>
+        
+        <dt class="col-sm-2">Titre</dt>
+        <dd class="col-sm-10">@Model.Title</dd>
+        
+        <dt class="col-sm-2">Contenu</dt>
+        <dd class="col-sm-10">@Model.Body</dd>
+        
+        <dt class="col-sm-2">Utilisateur</dt>
+        <dd class="col-sm-10">@Model.UserId</dd>
+    </dl>
+</div>
+<div>
+    <a asp-action="Edit" asp-route="@Model.Id" class="btn btn-warning">Modifier</a>
+    <a asp-action="Index" class="btn btn-secondary">Retour à la liste</a>
+</div>

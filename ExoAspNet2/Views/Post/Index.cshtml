@@ -1,0 +1,36 @@
+﻿@model IEnumerable<ExoAspNet2.Models.Post>
+@* Comme dans le exo1, pour expliquer a la vue qu'elle va recevoir une liste de post (ne pas oublier!) *@
+@{
+    ViewData["Title"] = "Liste des articles";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<div class="mb-3">
+    <a asp-action="Create" class="btn btn-primary"> Creer un nouvel Article</a>
+    <a asp-action="Index" asp-route-sort="true"></a>
+</div>
+
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Titre</th>
+        <th>Genre</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.Id</td>
+            <td>@item.Title</td>
+            <td>
+                <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-info btn-sm">Détails</a>
+                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm">Modifier</a>
+                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm">Supprimer</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
